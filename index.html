@@ -219,6 +219,46 @@
   .btn-ghost-invert { border-color: var(--white); background: rgba(255,255,255,0.04); }
   .btn-ghost-invert:hover { border-color: var(--border); background: transparent; }
 
+  /* ── FILM CTA ACCENT ──
+     Light edge + a slow sheen that crosses once every ~6.5s. Meant to catch
+     a coach's eye on scan without reading as an ad. Keep the peak opacity
+     low; above ~0.3 it stops looking like light and starts looking like UI. */
+  .btn-film {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.14), 0 3px 18px rgba(130,30,40,0.30);
+  }
+  .btn-film:hover {
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.32), 0 4px 22px rgba(130,30,40,0.44);
+  }
+  .btn-film::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: -55%;
+    width: 38%;
+    height: 140%;
+    background: linear-gradient(100deg,
+      rgba(255,255,255,0) 0%,
+      rgba(255,255,255,0.26) 50%,
+      rgba(255,255,255,0) 100%);
+    transform: skewX(-18deg);
+    pointer-events: none;
+    animation: film-sheen 6.5s ease-in-out infinite;
+  }
+  @keyframes film-sheen {
+    0%, 74% { left: -55%; }
+    100%    { left: 125%; }
+  }
+  /* Sticky nav: the ring only, no sweep — a repeating shimmer in the corner
+     on every scroll gets old fast. */
+  .nav-cta { box-shadow: 0 0 0 1px rgba(255,255,255,0.14); }
+  .nav-cta:hover { box-shadow: 0 0 0 1px rgba(255,255,255,0.32); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-film::after { animation: none; opacity: 0; }
+  }
+
   /* ── SECTIONS ── */
   section { position: relative; z-index: 1; }
 
@@ -564,7 +604,7 @@
     </div>
     <div class="hero-sub" style="max-width:560px;animation:fadeUp 0.7s 0.6s forwards both;">I have completed my senior season at Willamette High School after three years at Crescent Valley. I'm actively looking for the right fit at the next level, and I'm fully committed to football in college.</div>
     <div class="hero-cta">
-      <a href="https://www.hudl.com/video/3/19673519/6b04e66cfb4ec183e5a3fc3a" target="_blank" class="btn btn-primary" style="display:inline-flex;align-items:center;"><svg width="18" height="18" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;margin-right:6px;flex-shrink:0;"><path d="M20 0C8.954 0 0 8.954 0 20s8.954 20 20 20 20-8.954 20-20S31.046 0 20 0zm8.5 28.5h-5v-7.25H16.5v7.25h-5v-17h5v5.75h7v-5.75h5v17z" fill="#ffffff"/></svg>Watch Film (HUDL)</a>
+      <a href="https://www.hudl.com/video/3/19673519/6b04e66cfb4ec183e5a3fc3a" target="_blank" class="btn btn-primary btn-film" style="display:inline-flex;align-items:center;"><svg width="18" height="18" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;margin-right:6px;flex-shrink:0;"><path d="M20 0C8.954 0 0 8.954 0 20s8.954 20 20 20 20-8.954 20-20S31.046 0 20 0zm8.5 28.5h-5v-7.25H16.5v7.25h-5v-17h5v5.75h7v-5.75h5v17z" fill="#ffffff"/></svg>Watch Film (HUDL)</a>
       <a href="#contact" class="btn btn-ghost btn-ghost-invert">Contact Sterling</a>
     </div>
   </div>
@@ -828,10 +868,10 @@
 <section class="film-section" id="film">
   <div class="section-inner" style="text-align:center;">
     <div class="section-label reveal" style="text-align:center;">Highlights</div>
-    <div class="section-title reveal" style="text-align:center;">Watch The Film</div>
+    <div class="section-title reveal" style="display:flex;align-items:center;justify-content:center;gap:0.3em;"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" style="width:0.5em;height:0.5em;flex-shrink:0;opacity:0.5;position:relative;top:-0.03em;"><circle cx="12" cy="12" r="10.4" stroke="currentColor" stroke-width="1.6"/><path d="M10.2 8.3 L16 12 L10.2 15.7 Z" fill="currentColor"/></svg>Watch The Film</div>
     <div class="film-cta reveal">
       <p>Full 2026 senior season highlight reel, including receiving, route running, and defensive plays at outside linebacker.</p>
-      <a href="https://www.hudl.com/video/3/19673519/6b04e66cfb4ec183e5a3fc3a" target="_blank" class="btn btn-primary" style="display:inline-flex;align-items:center;"><svg width="18" height="18" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;margin-right:6px;flex-shrink:0;"><path d="M20 0C8.954 0 0 8.954 0 20s8.954 20 20 20 20-8.954 20-20S31.046 0 20 0zm8.5 28.5h-5v-7.25H16.5v7.25h-5v-17h5v5.75h7v-5.75h5v17z" fill="#ffffff"/></svg>Open HUDL Highlights</a>
+      <a href="https://www.hudl.com/video/3/19673519/6b04e66cfb4ec183e5a3fc3a" target="_blank" class="btn btn-primary btn-film" style="display:inline-flex;align-items:center;"><svg width="18" height="18" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;margin-right:6px;flex-shrink:0;"><path d="M20 0C8.954 0 0 8.954 0 20s8.954 20 20 20 20-8.954 20-20S31.046 0 20 0zm8.5 28.5h-5v-7.25H16.5v7.25h-5v-17h5v5.75h7v-5.75h5v17z" fill="#ffffff"/></svg>Open HUDL Highlights</a>
     </div>
   </div>
 </section>
